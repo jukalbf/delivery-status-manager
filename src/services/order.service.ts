@@ -1,0 +1,48 @@
+import { randomUUID } from "node:crypto";
+
+interface IOrder {
+  order_id?: string;
+  user_id: string;
+  product_id: string;
+  product_quantity: number;
+  order_status: string;
+}
+
+class OrderService {
+  private static orders: IOrder[] = [];
+
+  getAllOrders(): IOrder[] {
+    return OrderService.orders;
+  }
+
+  createOrder(newOrderInfos: IOrder): IOrder {
+    const { user_id, order_status, product_quantity, product_id } =
+      newOrderInfos;
+
+    const newOrder: IOrder = {
+      user_id,
+      order_status,
+      product_quantity,
+      product_id,
+      order_id: randomUUID(),
+    };
+
+    OrderService.orders.push(newOrderInfos);
+
+    return newOrder;
+  }
+
+  deleteOrder(order_id: string): string {
+    const orderTarget: IOrder | undefined = OrderService.orders.find(
+      (order) => order.order_id === order_id
+    );
+
+    if (!orderTarget) throw new Error("Order not found.");
+
+    OrderService.orders.splice(1, OrderService.orders.indexOf(orderTarget));
+
+    return `Order ${orderTarget.order_id} successfully deleted.`;
+  }
+}
+
+export default OrderService;
