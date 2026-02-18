@@ -39,3 +39,5 @@ class UserService {
     return "User successfully deleted.";
   }
 }
+
+export default UserService;
