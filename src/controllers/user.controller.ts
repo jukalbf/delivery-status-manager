@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import type UserService from "../services/user.service.ts";
+import { initSocket } from "../server.ts";
 
 class UserController {
   private userService: UserService;
@@ -11,6 +12,8 @@ class UserController {
   getAllUsers(req: Request, res: Response): Response {
     try {
       const allUsers = this.userService.getAllUsers();
+
+      initSocket();
 
       return res.status(200).json(allUsers);
     } catch (err) {
