@@ -1,6 +1,5 @@
 import type { Request, Response } from "express";
 import type OrderService from "../services/order.service.ts";
-import { initSocket } from "../server.ts";
 
 class OrderController {
   private orderService: OrderService;
