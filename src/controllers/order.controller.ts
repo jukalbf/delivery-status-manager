@@ -45,14 +45,33 @@ class OrderController {
 
   deleteOrder(req: Request, res: Response): Response {
     try {
-      const { order_id } = req.body;
+      const { order_id } = req.params;
 
       if (!order_id)
         return res.status(400).json({ message: "Fields missing." });
 
-      const deleteResponse = this.orderService.deleteOrder(order_id);
+      const deleteResponse = this.orderService.deleteOrder(order_id as string);
 
       return res.status(200).json({ message: deleteResponse });
+    } catch (err) {
+      return res
+        .status(500)
+        .json({ message: "server error.", error: (err as Error).message });
+    }
+  }
+
+  updateOrderStatus(req: Request, res: Response): Response {
+    try {
+      const { order_id } = req.params;
+
+      if (!order_id)
+        return res.status(400).json({ message: "Fields missing." });
+
+      const updateResponse = this.orderService.updateOrderStatus(
+        order_id as string
+      );
+
+      return res.status(200).json({ message: updateResponse });
     } catch (err) {
       return res
         .status(500)
