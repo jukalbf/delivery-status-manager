@@ -5,7 +5,7 @@ import UserRoutes from "./routes/user.routes.ts";
 import OrderRoutes from "./routes/order.routes.ts";
 
 const app: Express = express();
-const server = createServer(app);
+const httpServer = createServer(app);
 app.use(express.json());
 app.use(express.static("public"));
 
@@ -15,4 +15,4 @@ app.use("/orders", OrderRoutes);
 
 app.get("/status", (req: Request, res: Response) => res.json({ status: "ok" }));
 
-export { app, server };
+export { app, httpServer };
