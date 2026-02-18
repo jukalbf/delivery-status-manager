@@ -55,7 +55,7 @@ class OrderService {
     const actualStatus = orderTarget.order_status;
 
     if (actualStatus === "ordered") orderTarget.order_status = "shipped";
-    if (actualStatus === "shipped") orderTarget.order_status = "deliveder";
+    if (actualStatus === "shipped") orderTarget.order_status = "delivered";
     if (actualStatus === "delivered")
       throw new Error("This order was already delivered.");
 
