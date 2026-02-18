@@ -16,12 +16,11 @@ class OrderService {
   }
 
   createOrder(newOrderInfos: IOrder): IOrder {
-    const { user_id, order_status, product_quantity, product_id } =
-      newOrderInfos;
+    const { user_id, product_quantity, product_id } = newOrderInfos;
 
     const newOrder: IOrder = {
       user_id,
-      order_status,
+      order_status: "ordered",
       product_quantity,
       product_id,
       order_id: randomUUID(),
