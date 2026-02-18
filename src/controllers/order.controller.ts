@@ -12,7 +12,7 @@ class OrderController {
     try {
       const allOrders = this.orderService.getAllOrders();
 
-      return res.status(500).json(allOrders);
+      return res.status(200).json(allOrders);
     } catch (err) {
       return res
         .status(500)
