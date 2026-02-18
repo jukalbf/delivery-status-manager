@@ -45,12 +45,14 @@ class ProductController {
 
   deleteProduct(req: Request, res: Response): Response {
     try {
-      const { product_id } = req.body;
+      const { product_id } = req.params;
 
       if (!product_id)
         return res.status(400).json({ message: "Fields missing." });
 
-      const deleteResponse = this.productService.deleteProduct(product_id);
+      const deleteResponse = this.productService.deleteProduct(
+        product_id as string
+      );
 
       return res.status(200).json({ message: deleteResponse });
     } catch (err) {

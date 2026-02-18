@@ -41,11 +41,11 @@ class UserController {
 
   deleteUser(req: Request, res: Response): Response {
     try {
-      const { user_id } = req.body;
+      const { user_id } = req.params;
 
       if (!user_id) return res.status(400).json({ message: "Fields missing." });
 
-      const deleteResponse = this.userService.deleteUser(user_id);
+      const deleteResponse = this.userService.deleteUser(user_id as string);
 
       return res.status(201).json({ message: deleteResponse });
     } catch (err) {
