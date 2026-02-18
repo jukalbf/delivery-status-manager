@@ -45,7 +45,7 @@ class OrderService {
     return `Order ${orderTarget.order_id} successfully deleted.`;
   }
 
-  updateOrderStatus(order_id: string): string {
+  updateOrderStatus(order_id: string): IOrder {
     const orderTarget = OrderService.orders.find(
       (order) => order.order_id === order_id
     );
@@ -59,7 +59,7 @@ class OrderService {
     if (actualStatus === "delivered")
       throw new Error("This order was already delivered.");
 
-    return `Order status changed to ${orderTarget.order_status}`;
+    return orderTarget;
   }
 }
 
