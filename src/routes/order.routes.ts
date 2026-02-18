@@ -12,6 +12,9 @@ router.get("/", (req: Request, res: Response) =>
 router.post("/", (req: Request, res: Response) =>
   orderController.createOrder(req, res)
 );
+router.put("/:order_id", (req: Request, res: Response) =>
+  orderController.updateOrderStatus(req, res)
+);
 router.delete("/:order_id", (req: Request, res: Response) =>
   orderController.deleteOrder(req, res)
 );
