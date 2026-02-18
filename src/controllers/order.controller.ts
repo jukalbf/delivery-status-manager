@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import type OrderService from "../services/order.service.ts";
+import { initSocket } from "../server.ts";
 
 class OrderController {
   private orderService: OrderService;
@@ -67,11 +68,11 @@ class OrderController {
       if (!order_id)
         return res.status(400).json({ message: "Fields missing." });
 
-      const updateResponse = this.orderService.updateOrderStatus(
+      const updatedOrder = this.orderService.updateOrderStatus(
         order_id as string
       );
 
-      return res.status(200).json({ message: updateResponse });
+      return res.status(200).json(updatedOrder);
     } catch (err) {
       return res
         .status(500)
