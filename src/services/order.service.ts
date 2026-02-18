@@ -1,12 +1,14 @@
 import { randomUUID } from "node:crypto";
 
 interface IOrder {
-  order_id?: string;
+  order_id: string;
   user_id: string;
   product_id: string;
   product_quantity: number;
-  order_status?: string;
+  order_status: string;
 }
+
+interface IOrderCreate extends Omit<IOrder, "order_id" | "order_status"> {}
 
 class OrderService {
   private static orders: IOrder[] = [];
@@ -15,7 +17,7 @@ class OrderService {
     return OrderService.orders;
   }
 
-  createOrder(newOrderInfos: IOrder): IOrder {
+  createOrder(newOrderInfos: IOrderCreate): IOrder {
     const { user_id, product_quantity, product_id } = newOrderInfos;
 
     const newOrder: IOrder = {
@@ -26,7 +28,7 @@ class OrderService {
       order_id: randomUUID(),
     };
 
-    OrderService.orders.push(newOrderInfos);
+    OrderService.orders.push(newOrder);
 
     return newOrder;
   }
