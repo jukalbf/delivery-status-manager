@@ -5,7 +5,7 @@ interface IOrder {
   user_id: string;
   product_id: string;
   product_quantity: number;
-  order_status: string;
+  order_status?: string;
 }
 
 class OrderService {
