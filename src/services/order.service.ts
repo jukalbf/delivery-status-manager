@@ -44,6 +44,23 @@ class OrderService {
 
     return `Order ${orderTarget.order_id} successfully deleted.`;
   }
+
+  updateOrderStatus(order_id: string): string {
+    const orderTarget = OrderService.orders.find(
+      (order) => order.order_id === order_id
+    );
+
+    if (!orderTarget) throw new Error("Order not found.");
+
+    const actualStatus = orderTarget.order_status;
+
+    if (actualStatus === "ordered") orderTarget.order_status = "shipped";
+    if (actualStatus === "shipped") orderTarget.order_status = "deliveder";
+    if (actualStatus === "delivered")
+      throw new Error("This order was already delivered.");
+
+    return `Order status changed to ${orderTarget.order_status}`;
+  }
 }
 
 export default OrderService;
